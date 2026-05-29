@@ -201,6 +201,6 @@ WeatherApp/
 
 ---
 
-## 🙌 Enjoy
+##                                           🙌 Enjoy
 
-This README is designed for GitHub and should make the project easy to understand, run, and deploy. If you'd like, I can also add a `LICENSE` and GitHub repository badges next. 
+
