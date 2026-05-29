@@ -1,41 +1,57 @@
-# WeatherApp
+# 🌦️ WeatherApp
 
-A clean Spring Boot weather dashboard that fetches live weather data from an external API and caches responses in MongoDB.
+A beautiful Java Spring Boot weather dashboard that delivers live weather data with MongoDB caching and a polished UI.
 
-## Project Overview
+---
 
-WeatherApp is a Java Spring Boot application that provides:
-- A modern static weather dashboard UI served from `src/main/resources/static/weather/region.html`
-- A backend REST API endpoint at `/weather/api/{region}`
-- Local caching through MongoDB for faster repeat lookups
-- A user-friendly search interface with saved history and unit toggling
+## ✨ Project Summary
 
-## Technology Stack
+WeatherApp is a responsive weather dashboard built with Spring Boot and MongoDB. It offers a clean static user interface, fast weather lookup, and cached responses to improve performance for repeated searches.
+
+### Key features
+
+- 🌍 Live weather search by city or region
+- 🧠 MongoDB caching for repeat queries
+- ⚡ REST API endpoint for JSON data
+- 🎛️ Weather unit toggle (Celsius / Fahrenheit)
+- 💾 Saved search history in the browser
+- 📦 Easy local development and deployment
+
+---
+
+## 🧱 Tech Stack
 
 - Java 21
 - Spring Boot 3.5.7
 - Spring Web
 - Spring Data MongoDB
-- Jackson for JSON processing
-- Lombok for model boilerplate reduction
+- Jackson for JSON parsing
+- Lombok for cleaner model code
+- Static HTML/CSS/JS dashboard UI
 
-## Required Services
+---
 
-- Java 21 or later
-- MongoDB running locally on `localhost:27017` (default)
-- A valid weather API key
+## 🚀 Requirements
 
-## Configuration
+- Java 21 or newer
+- Maven wrapper (`mvnw`)
+- MongoDB running locally on `localhost:27017`
+- Valid weather API key
 
-The application supports environment-based configuration and optional `.env` file loading.
+---
 
-### Required environment variables
+## ⚙️ Configuration
 
-- `WEATHER_API_KEY` — your weather API access key
+The app loads configuration from environment variables and supports an optional `.env` file.
+
+### Required environment variable
+
+- `WEATHER_API_KEY` — your weather provider access key
 
 ### Optional environment variables
 
-- `USER_NAME` and `PASSWORD` — placeholder values if Spring Security is enabled later
+- `USER_NAME` — placeholder security username
+- `PASSWORD` — placeholder security password
 
 ### Example `.env`
 
@@ -45,52 +61,70 @@ USER_NAME=admin
 PASSWORD=secret
 ```
 
-## Ports
+> 🔒 Keep your API key private and do not commit `.env` to GitHub.
 
-- Default Spring Boot HTTP port: `8080`
-- Override using:
-  - `SERVER_PORT=8090` (environment variable)
-  - or `server.port=8090` in `application.properties`
+---
 
-> Note: the application may use another port if overridden by your system or environment.
+## 🌐 Default Ports
 
-## Run Locally
+- `8080` — default Spring Boot HTTP port
+
+### Change port
+
+Use one of these methods:
+
+- `SERVER_PORT=8090` environment variable
+- `server.port=8090` in `src/main/resources/application.properties`
+
+---
+
+## ▶️ Run Locally
 
 ### 1. Start MongoDB
 
-Ensure MongoDB is running locally on `localhost:27017`.
+Make sure MongoDB is running on `localhost:27017`.
 
-### 2. Set the API key
+### 2. Set environment variables
 
-On Windows PowerShell:
+PowerShell example:
 
 ```powershell
 $env:WEATHER_API_KEY="your_api_key_here"
 ```
 
-### 3. Run the app
+### 3. Start the app
 
 ```powershell
 cd "c:\Users\Kishan Bhadra\Desktop\JavaWebProject\WeatherApp"
 .\mvnw spring-boot:run
 ```
 
-Or build and run the packaged jar:
+### 4. Build and run the jar
 
 ```powershell
 .\mvnw clean package -DskipTests
 java -jar target\new_parts-0.0.1-SNAPSHOT.jar
 ```
 
-## Accessing the App
+---
 
-Open your browser and go to:
+## 🌎 How to Access
 
-- `http://localhost:8080/` — redirects to the weather dashboard
-- `http://localhost:8080/weather/region.html` — dashboard page
-- `http://localhost:8080/weather/api/{region}` — JSON endpoint, e.g. `/weather/api/London`
+Open your browser and visit:
 
-## Deployment
+- `http://localhost:8080/` — root URL redirect to dashboard
+- `http://localhost:8080/weather/region.html` — weather dashboard page
+- `http://localhost:8080/weather/api/{region}` — JSON API endpoint
+
+### Example API call
+
+```text
+http://localhost:8080/weather/api/London
+```
+
+---
+
+## 📦 Deployment
 
 ### Build for production
 
@@ -98,7 +132,7 @@ Open your browser and go to:
 .\mvnw clean package -DskipTests
 ```
 
-### Run the jar
+### Run the packaged application
 
 ```powershell
 java -jar target\new_parts-0.0.1-SNAPSHOT.jar
@@ -106,28 +140,67 @@ java -jar target\new_parts-0.0.1-SNAPSHOT.jar
 
 ### Deploy to a server
 
-- Install Java 21 on the target host
-- Start MongoDB or configure a remote MongoDB instance
-- Set `WEATHER_API_KEY` in the environment or in an `.env` file
-- Copy the generated `target/new_parts-0.0.1-SNAPSHOT.jar`
-- Run the app with `java -jar`
-- Configure a reverse proxy (Nginx, Apache) if you want a custom domain or SSL
+1. Install Java 21 on the host machine
+2. Install MongoDB or connect to a remote MongoDB cluster
+3. Set `WEATHER_API_KEY` in the environment
+4. Copy `target/new_parts-0.0.1-SNAPSHOT.jar`
+5. Start the application with `java -jar`
+6. Optionally configure Nginx/Apache for reverse proxy and SSL
 
-## Notes
+---
 
-- The application gracefully handles MongoDB cache failures, so it still works if the cache is unavailable.
-- The UI is a static HTML dashboard and fetches live data from `/weather/api/{region}`.
-- If you need a different weather provider, update the implementation in `WeatherServices.java`.
+## 🔧 Project Structure
 
-## Project Structure
+```
+WeatherApp/
+├── src/main/java/com/exmpl/new_parts
+│   ├── Controllers
+│   ├── Model
+│   ├── Repository
+│   └── Services
+├── src/main/resources/static/weather/region.html
+└── src/main/resources/application.properties
+```
 
-- `src/main/java/com/exmpl/new_parts` — application source code
-- `src/main/resources/static/weather/region.html` — static UI page
-- `src/main/resources/application.properties` — Spring Boot configuration
+---
 
-## Troubleshooting
+## 🧪 API Endpoints
 
-- If the app does not start, verify Java and MongoDB are both running.
-- If `/weather/api/{region}` returns an error, ensure `WEATHER_API_KEY` is valid and configured.
-- If the UI does not display weather, open browser console to inspect fetch errors.
+| Endpoint | Method | Description |
+|---|---|---|
+| `/` | GET | Redirects to the dashboard |
+| `/weather/region.html` | GET | Weather dashboard UI |
+| `/weather/api/{region}` | GET | JSON weather response for a region |
+| `/weather/city/{region}` | GET | Redirects to dashboard with city query |
 
+---
+
+## 💡 Notes & Tips
+
+- The UI is a static page that calls the backend API for weather data.
+- MongoDB cache failures are handled gracefully, so the app still works even if MongoDB is unavailable.
+- If you want to replace the weather provider, update `WeatherServices.java`.
+
+---
+
+## 🧰 Troubleshooting
+
+- If the app does not start:
+  - Confirm Java 21 is installed
+  - Confirm MongoDB is running
+  - Confirm `WEATHER_API_KEY` is configured
+
+- If the dashboard fails to load weather data:
+  - Check the browser console for JavaScript errors
+  - Verify the API endpoint returns valid JSON
+  - Ensure the API key is correct and active
+
+- If you see API errors:
+  - Inspect `/weather/api/{region}` directly
+  - Review logs for request failures and origin issues
+
+---
+
+## 🙌 Enjoy
+
+This README is designed for GitHub and should make the project easy to understand, run, and deploy. If you'd like, I can also add a `LICENSE` and GitHub repository badges next. 
