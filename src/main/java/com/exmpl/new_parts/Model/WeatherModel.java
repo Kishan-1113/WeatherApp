@@ -16,6 +16,9 @@ public class WeatherModel {
 
     private Location location;
     private Current current;
+    
+    private Boolean isCached;
+    private String cachedTimeAgo;
 
     @Getter
     @Setter
@@ -35,31 +38,31 @@ public class WeatherModel {
     public static class Current {
         @JsonProperty("observation_time")
         private String observationTime;
-        private int temperature;
+        private Integer temperature;
 
         @JsonProperty("weather_descriptions")
         private List<String> weatherDescriptions = new ArrayList<>();
 
-        private int humidity;
-        private int feelslike;
-        private int visibility;
+        private Integer humidity;
+        private Integer feelslike;
+        private Integer visibility;
 
         @JsonProperty("wind_speed")
-        private int windSpeed;
+        private Integer windSpeed;
 
         @JsonProperty("wind_degree")
-        private int windDegree;
+        private Integer windDegree;
 
         @JsonProperty("wind_dir")
         private String windDir;
 
-        private int pressure;
+        private Integer pressure;
 
         @JsonProperty("cloudcover")
-        private int cloudcover;
+        private Integer cloudcover;
 
         @JsonProperty("uv_index")
-        private int uvIndex;
+        private Integer uvIndex;
 
         @JsonProperty("is_day")
         private String isDay;
