@@ -61,8 +61,6 @@ USER_NAME=admin
 PASSWORD=secret
 ```
 
-> 🔒 Keep your API key private and do not commit `.env` to GitHub.
-
 ---
 
 ## 🌐 Default Ports
